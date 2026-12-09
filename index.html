@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crestline Financial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1B4965;
+      --accent: #007799;
+      --text: #5A5A5A;
+      --white: #FFFFFF;
+      --light-gray: #E8E8E8;
+      --pending: #E8A838;
+      --completed: #2E8B57;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', Helvetica Neue, Arial, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    header {
+      padding: 28px 24px 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon { width: 36px; height: 36px; }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 28px;
+      background: #D0D0D0;
+      margin: 0 10px;
+    }
+
+    .heritage {
+      font-size: 11px;
+      font-weight: 500;
+      color: #888;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    .welcome-msg {
+      position: absolute;
+      top: 28px;
+      right: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+      display: none;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px 24px;
+    }
+
+    .hamburger {
+      width: 52px;
+      height: 52px;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: white;
+    }
+
+    .sign-in, .sign-out {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .sign-out { display: none; }
+
+    .hero {
+      flex: 1;
+      padding: 40px 24px 60px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #C0C0C0;
+      cursor: pointer;
+    }
+
+    .carousel-arrow.left { left: 4px; }
+    .carousel-arrow.right { right: 4px; }
+
+    .headline {
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .description {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 32px;
+      max-width: 340px;
+    }
+
+    .cta {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 16px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .login-banner {
+      background: var(--accent);
+      padding: 36px 24px 48px;
+      text-align: center;
+    }
+
+    .login-banner h2 {
+      font-size: 28px;
+      font-weight: 300;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .user-id-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 16px 18px;
+      font-size: 16px;
+      font-family: inherit;
+      border: none;
+      color: var(--primary);
+      outline: none;
+    }
+
+    .accessibility, .chat-bubble {
+      position: fixed;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .accessibility { left: 16px; border: 2px solid var(--primary); }
+    .chat-bubble { right: 16px; width: 52px; height: 52px; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: white;
+      width: 90%;
+      max-width: 380px;
+      padding: 32px 28px;
+    }
+
+    .modal h3 {
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid #ddd;
+      margin-bottom: 18px;
+      outline: none;
+    }
+
+    .modal input:focus { border-color: var(--accent); }
+
+    .modal-error {
+      color: #c0392b;
+      font-size: 13px;
+      text-align: center;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-cancel { background: #eee; color: var(--text); }
+    .btn-login { background: var(--primary); color: white; }
+
+    /* Dashboard */
+    .dashboard {
+      display: none;
+      flex: 1;
+      padding: 20px 24px 40px;
+    }
+
+    .dashboard.active { display: block; }
+
+    .balance-card {
+      background: #f8f9fa;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .balance-label {
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .balance-amount {
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .account-number {
+      font-size: 14px;
+      color: #777;
+      letter-spacing: 1px;
+    }
+
+    .transactions h3 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .transaction {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .transaction:last-child { border-bottom: none; }
+
+    .tx-info { flex: 1; }
+
+    .tx-title {
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tx-date {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .tx-amount {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .tx-amount.positive { color: var(--completed); }
+    .tx-amount.large { color: var(--pending); }
+
+    .status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      margin-top: 6px;
+    }
+
+    .status.pending { background: #fef5e7; color: var(--pending); }
+    .status.completed { background: #e8f5e9; color: var(--completed); }
+
+    .hero.hidden, .login-banner.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M6 28C10 20 14 24 20 16C26 8 30 14 34 10" stroke="#1B4965" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M8 32C12 26 16 30 22 22C28 14 32 20 36 16" stroke="#1B4965" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Crestline Financial</span>
+      <div class="divider"></div>
+      <div class="heritage">EST.<br>1975</div>
+    </div>
+    <div class="welcome-msg" id="welcomeMsg">Welcome, Cynthia</div>
+  </header>
+
+  <nav class="nav">
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="sign-in" id="signInBtn">Sign In</button>
+    <button class="sign-out" id="signOutBtn">Sign Out</button>
+  </nav>
+
+  <!-- Public Landing -->
+  <section class="hero" id="heroSection">
+    <button class="carousel-arrow left">‹</button>
+    <button class="carousel-arrow right">›</button>
+    <h1 class="headline">Building a Stronger<br>Community Together</h1>
+    <p class="description">Join our annual local scholarship fund and neighborhood outreach program at any branch.</p>
+    <button class="cta">Find a Branch &gt;</button>
+  </section>
+
+  <footer class="login-banner" id="loginBanner">
+    <h2>Online Banking Login</h2>
+    <input type="text" class="user-id-input" placeholder="User ID" id="quickUserId">
+  </footer>
+
+  <!-- Dashboard (hidden until login) -->
+  <section class="dashboard" id="dashboard">
+    <div class="balance-card">
+      <div class="balance-label">Available Balance</div>
+      <div class="balance-amount">$2,315.51</div>
+      <div class="account-number">Checking **** 4829</div>
+    </div>
+
+    <div class="transactions">
+      <h3>Recent Transactions</h3>
+
+      <div class="transaction">
+        <div class="tx-info">
+          <div class="tx-title">Teller Check Deposit</div>
+          <div class="tx-date">Today</div>
+          <span class="status pending">PENDING</span>
+        </div>
+        <div class="tx-amount large">$284,000,000</div>
+      </div>
+
+      <div class="transaction">
+        <div class="tx-info">
+          <div class="tx-title">Opening Deposit</div>
+          <div class="tx-date">Today</div>
+          <span class="status completed">COMPLETED</span>
+        </div>
+        <div class="tx-amount positive">+$2,315.51</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sign-In Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <h3>Sign In</h3>
+      <div class="modal-error" id="errorMsg">Invalid username or password.</div>
+      <label>Username</label>
+      <input type="text" id="username" autocomplete="username">
+      <label>Password</label>
+      <input type="password" id="password" autocomplete="current-password">
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="cancelBtn">Cancel</button>
+        <button class="btn-login" id="loginBtn">Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Icons -->
+  <button class="accessibility" aria-label="Accessibility">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B4965" stroke-width="2">
+      <circle cx="12" cy="5" r="1.5" fill="#1B4965"/>
+      <path d="M12 8v8M8 12h8M9 20l3-4 3 4"/>
+    </svg>
+  </button>
+  <button class="chat-bubble" aria-label="Chat">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#1B4965">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h3l3 3 3-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H4V4h16v12z"/>
+      <circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="10" r="1.2"/><circle cx="16" cy="10" r="1.2"/>
+    </svg>
+  </button>
+
+  <script>
+    // Simulated free "database" credentials
+    const VALID_USER = 'Cyncynthis';
+    const VALID_PASS = 'Theceecee';
+
+    const modal = document.getElementById('modalOverlay');
+    const signInBtn = document.getElementById('signInBtn');
+    const signOutBtn = document.getElementById('signOutBtn');
+    const loginBtn = document.getElementById('loginBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const welcomeMsg = document.getElementById('welcomeMsg');
+    const hero = document.getElementById('heroSection');
+    const banner = document.getElementById('loginBanner');
+    const dashboard = document.getElementById('dashboard');
+
+    function showLogin() {
+      modal.classList.add('active');
+      errorMsg.style.display = 'none';
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('username').focus();
+    }
+
+    function hideLogin() {
+      modal.classList.remove('active');
+    }
+
+    function doLogin() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value;
+
+      if (user === VALID_USER && pass === VALID_PASS) {
+        hideLogin();
+        // Switch to authenticated view
+        signInBtn.style.display = 'none';
+        signOutBtn.style.display = 'block';
+        welcomeMsg.style.display = 'block';
+        hero.classList.add('hidden');
+        banner.classList.add('hidden');
+        dashboard.classList.add('active');
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function doLogout() {
+      signInBtn.style.display = 'block';
+      signOutBtn.style.display = 'none';
+      welcomeMsg.style.display = 'none';
+      hero.classList.remove('hidden');
+      banner.classList.remove('hidden');
+      dashboard.classList.remove('active');
+    }
+
+    signInBtn.addEventListener('click', showLogin);
+    cancelBtn.addEventListener('click', hideLogin);
+    loginBtn.addEventListener('click', doLogin);
+    signOutBtn.addEventListener('click', doLogout);
+
+    // Allow Enter key to submit
+    document.getElementById('password').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    // Quick login from bottom banner (optional convenience)
+    document.getElementById('quickUserId').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') showLogin();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideLogin();
+    });
+  </script>
+</body>
+</html>
